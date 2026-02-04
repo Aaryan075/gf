@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Proposal</title>
+    <style>
+        /* Basic reset and body styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6f2; /* Soft pink background - CHANGE THIS for custom background color */
+            /* background-image: url('your-background-image.jpg'); /* UNCOMMENT and CHANGE THIS for custom background image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #d63384; /* Romantic red text */
+            transition: all 0.5s ease; /* Smooth transitions */
+        }
+
+        /* Container for the proposal */
+        .proposal-container {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white for contrast */
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        /* Question text */
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #e91e63; /* Romantic pink */
+        }
+
+        /* Buttons styling */
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 25px; /* Rounded buttons */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative; /* For No button movement */
+        }
+        #yes-btn {
+            background-color: #ff4081; /* Pink */
+            color: white;
+        }
+        #yes-btn:hover {
+            background-color: #e91e63;
+            transform: scale(1.1);
+        }
+        #no-btn {
+            background-color: #f8bbd9; /* Light pink */
+            color: #d63384;
+        }
+        #no-btn:hover {
+            background-color: #f48fb1;
+        }
+
+        /* Success message and image */
+        .success {
+            display: none; /* Hidden initially */
+            text-align: center;
+        }
+        .success h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #e91e63;
+        }
+        .success img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Mobile-friendly adjustments */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            button {
+                font-size: 1rem;
+                padding: 8px 16px;
+            }
+            .buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="proposal-container">
+        <h1 id="question">Will you be my Valentine?</h1> <!-- CHANGE THIS TEXT for custom question -->
+        <div class="buttons">
+            <button id="yes-btn">Yes</button> <!-- CHANGE THIS TEXT for custom Yes button -->
+            <button id="no-btn">No</button> <!-- CHANGE THIS TEXT for custom No button -->
+        </div>
+        <div class="success" id="success">
+            <h2 id="success-message">Yay! You said yes! Happy Valentine's Day, my love!</h2> <!-- CHANGE THIS TEXT for custom success message -->
+            <img src="https://via.placeholder.com/300x200/ff69b4/ffffff?text=Romantic+Image" alt="Romantic Image" id="romantic-image"> <!-- CHANGE THIS SRC for custom image (e.g., photo of you two) -->
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const proposalContainer = document.querySelector('.proposal-container');
+        const successDiv = document.getElementById('success');
+
+        // Function to move No button to random position
+        function moveNoButton() {
+            const container = proposalContainer;
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calculate random position within the container, ensuring button stays inside
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Event listeners for No button
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('mousedown', moveNoButton); // Also on click attempt
+
+        // Event listener for Yes button
+        yesBtn.addEventListener('click', function() {
+            // Hide question and buttons
+            document.getElementById('question').style.display = 'none';
+            document.querySelector('.buttons').style.display = 'none';
+            // Show success message and image
+            successDiv.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
